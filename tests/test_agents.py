@@ -114,3 +114,15 @@ def test_summary_cannot_invent_numbers():
     bad = {"summary_fr": "9 erreurs", "summary_en": "9 errors"}
     with pytest.raises(AgentError):
         summarise(llm(Fake(bad, bad, bad)), {"errors": 1})
+
+
+@pytest.mark.parametrize("reference,hypothesis,severities", [
+    ("برشا خمسين", "برشة خمسة", ["minor", "critical"]),
+    ("خمسين عشرة", "خمسة عشرين", ["critical", "critical"]),
+])
+def test_sentence_takes_highest_severity(reference, hypothesis, severities):
+    labels = {"items": [{"index": i, "category": "spelling"} for i in range(2)]}
+    ratings = {"items": [{"index": i, "severity": "minor", "correction": "training_data"} for i in range(2)]}
+    result = analyse(llm(Fake(labels, ratings)), reference, hypothesis)
+    assert [item["severity"] for item in result["items"]] == severities
+    assert result["severity"] == "critical"

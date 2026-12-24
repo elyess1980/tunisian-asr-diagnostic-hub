@@ -5,11 +5,10 @@ from pathlib import Path
 
 from orchestration.review import ReviewError, approved, read_review
 from orchestration.run import fingerprint, load_state
-from scripts.analyse import REVIEW, STATE
+from scripts.paths import workspace
 from tools.csv_loader import CsvError, load_clips
 from tools.metrics import measure, weekly_wer
 
-OUT = Path("powerbi/data")
 CATEGORIES = {"number": "Number", "negation": "Negation", "name": "Name", "french": "French word",
               "spelling": "Spelling", "local": "Local word", "other": "Other"}
 SEVERITIES = {"critique": ("Critical", 1), "important": ("Important", 2),
@@ -66,14 +65,15 @@ def main(argv: list[str]) -> int:
         print("Usage : python -m scripts.export_powerbi <fichier.csv>")
         return 2
     try:
+        paths = workspace(argv[0])
         clips = load_clips(argv[0])
-        state, rows = load_state(STATE), read_review(REVIEW)
+        state, rows = load_state(paths.state), read_review(paths.review)
         tables = build(clips, state, rows)
-        write(tables, OUT)
+        write(tables, paths.powerbi)
     except CsvError as exc:
         print("REFUSE :", "; ".join(exc.errors))
         return 1
-    except ReviewError as exc:
+    except (ReviewError, ValueError) as exc:
         print(f"ECHEC : {exc}")
         return 1
     except PermissionError:
@@ -83,7 +83,9 @@ def main(argv: list[str]) -> int:
     print(f"Phrases revues : {len(reviewed)}/{len(clips)}  Erreurs approuvees : {len(tables['fact_errors'])}")
     for week, (raw, corrected) in weekly_wer([measure(c) for c in clips if c.clip_id in reviewed]).items():
         print(f"{week} : WER {corrected:.1%} (brut {raw:.1%})")
-    print(f"Tables creees dans {OUT}")
+    print(f"Tables creees dans {paths.powerbi}")
+    if paths.private:
+        print("Donnees privees : n'enregistrez jamais ces donnees dans powerbi\\asr_dashboard.pbix")
     return 0
 
 

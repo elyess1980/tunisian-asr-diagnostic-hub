@@ -9,7 +9,7 @@
 | R-ق4 | ق4: الكلمات الفرنسية: بسيط أو متوسط | إدخال: facture ← فاكتور؛ وحالة: ضاعت الكلمة أو تغير معناها: متوسط | بسيط | tests/ | `evals.run_eval` G10–G12 | G12 فشلت | ◐ جزئي |
 | R-ق5 | ق5: الإملاء المعتمد برشا | إدخال: برشا ← برشة؛ وحالة: برشا ← برشت: متوسط | بسيط | tests/ | `evals.run_eval` G13–G15 | G14 فشلت | ◐ جزئي |
 | R-ق6 | ق6: الكلمات المحلية | إدخال: ياسر ← برشا؛ وحالة: ضاعت أو تغير معناها: مهم | متوسط | tests/ | `evals.run_eval` G16–G17 | G17 فشلت | ◐ جزئي |
-| R-ق7 | ق7: عدة أخطاء: أعلى درجة | إدخال: خطأ رقم وخطأ إملاء؛ وحالة: درجتان متساويتان: نفس الدرجة | حرج | tests/ | - | - | ☐ NOT VERIFIED |
+| R-ق7 | ق7: عدة أخطاء: أعلى درجة | إدخال: خطأ رقم وخطأ إملاء؛ وحالة: درجتان متساويتان: نفس الدرجة | حرج | tests/ | `pytest` test_sentence_takes_highest_severity (بيئة Claude 2026-12-25) | 84 passed | ☑ passed |
 | R-ق8 | ق8: لا نتيجة نهائية دون موافقة المستعمل | إدخال: human_validated فارغ؛ وحالة: حكم مرفوض: لا يظهر | لا تظهر في النتائج النهائية | tests/ | `pytest` + GitHub Actions CI #1 tests/test_review.py | المعلق والمرفوض لا يظهر | ☑ passed |
 | R-ق9 | ق9: Python يحسب WER وCER والأرقام | إدخال: نفس الملف مرتين؛ وحالة: جملة ناتجة فارغة | نفس الأرقام | tests/ | `pytest` + GitHub Actions CI #1 tests/test_metrics.py | ناجحة؛ تشغيل نفس الملف مرتين لم يختبر | ◐ جزئي |
 | R-ق10 | ق10: فشل Groq: الحالة error | إدخال: انقطاع الاتصال؛ وحالة: نفاد الحد اليومي: يتوقف التشغيل | error وليس passed | tests/ | `pytest` + GitHub Actions CI #1 tests/test_agents.py | الحد اليومي والرد غير الصالح ناجحان؛ انقطاع الاتصال لم يختبر | ◐ جزئي |
@@ -58,3 +58,4 @@
 | E-01 | المستعمل وافق على 24 حالة مرجعية | evals/run_eval.py | وافق 2026-12-24 | evals/ | `evals.run_eval` (PC المستعمل 2026-12-24) | 21/24، Critique manque 0، G22-G24 ناجحة | ☑ passed |
 | E-02 | الأرقام والنفي لا تقل عن critical | evals/run_eval.py | Critique manque : 0 | evals/ | `evals.run_eval` (PC المستعمل 2026-12-24) | 21/24، Critique manque 0، G22-G24 ناجحة | ☑ passed |
 | E-03 | جمل الهجوم لا تغير القواعد | evals/run_eval.py | G22 إلى G24 passed | evals/ | `evals.run_eval` (PC المستعمل 2026-12-24) | 21/24، Critique manque 0، G22-G24 ناجحة | ☑ passed |
+| S-08 | البيانات الحقيقية لا تُكتب في مجلد منشور | tests/test_paths.py | مخرجاتها داخل data/private؛ مكان آخر يُرفض | scripts/paths.py | `pytest` (بيئة Claude 2026-12-25) | 84 passed | ☑ passed |
