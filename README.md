@@ -17,7 +17,7 @@ Speech-to-text (ASR) models make costly mistakes on Tunisian Arabic: amounts, ne
 | 1 | Python | Checks the CSV; refuses duplicates, phone numbers and e-mail addresses |
 | 2 | Python | Computes WER and CER, raw and corrected for accepted spellings (STEG = الستاغ, 50 = خمسين) |
 | 3 | Agent 1 (LLM) | Classifies each error |
-| 4 | Agent 2 (LLM) | Proposes severity and correction; Python enforces limits (numbers and negation are always critical) |
+| 4 | Agent 2 (LLM) | Proposes severity and correction; Python enforces limits (errors it recognises as numbers or negation are always critical: digits, a fixed list of number words, and ما…ش; other forms such as موش depend on the model) |
 | 5 | Human | Approves or rejects each error in a review file |
 | 6 | Agent 3 (LLM) | Summarises approved figures only; invented numbers are rejected |
 | 7 | Python + Power BI | Exports fact and dimension tables; dashboard with DAX measures |
@@ -69,7 +69,7 @@ Les modèles de reconnaissance vocale (ASR) font des erreurs coûteuses en arabe
 
 ### Fonctionnement
 1. **Python** contrôle le fichier CSV et calcule WER et CER (bruts et corrigés).
-2. **Deux agents** (LLM) classent chaque erreur puis proposent sa gravité. Python impose les limites : un montant ou une négation est toujours critique.
+2. **Deux agents** (LLM) classent chaque erreur puis proposent sa gravité. Python impose les limites : un nombre ou une négation que le code reconnaît (chiffres, liste de nombres en lettres, forme ما…ش) est toujours critique ; les autres formes, comme موش, dépendent du modèle.
 3. **Un humain** approuve ou rejette chaque erreur.
 4. **Un troisième agent** résume uniquement les chiffres approuvés.
 5. Les tables en étoile alimentent un tableau de bord **Power BI**.
