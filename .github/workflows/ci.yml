@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+      - name: Install locked libraries
+        run: uv sync --locked
+      - name: Tests (no Groq key needed)
+        run: uv run pytest -q
+      - name: Look for a forgotten key
+        run: uv run python -m scripts.scan_secrets
+      - name: Known vulnerabilities
+        run: uv run pip-audit

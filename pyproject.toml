@@ -1,0 +1,17 @@
+[project]
+name = "tunisian-asr-diagnostic-hub"
+version = "0.1.0"
+description = "Diagnostic and monitoring of ASR errors on Tunisian Arabic"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "groq",
+    "pydantic",
+    "jiwer",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["pytest", "pip-audit"]
+
+[tool.uv]
+package = false

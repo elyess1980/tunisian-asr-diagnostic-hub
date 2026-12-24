@@ -1,0 +1,39 @@
+// ===== Table : fact_errors =====
+let
+    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Tunisian ASR Diagnostic Hub\powerbi\data\fact_errors.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"clip_id", type text}, {"week", type text}, {"category", type text}, {"severity", type text}, {"correction", type text}}, "en-US")
+in
+    Typed
+
+// ===== Table : fact_clips =====
+let
+    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Tunisian ASR Diagnostic Hub\powerbi\data\fact_clips.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"clip_id", type text}, {"week", type text}, {"words", Int64.Type}, {"errors", Int64.Type}, {"words_raw", Int64.Type}, {"errors_raw", Int64.Type}, {"cer", type number}, {"number_mismatch", Int64.Type}}, "en-US")
+in
+    Typed
+
+// ===== Table : dim_week =====
+let
+    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Tunisian ASR Diagnostic Hub\powerbi\data\dim_week.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"week", type text}}, "en-US")
+in
+    Typed
+
+// ===== Table : dim_category =====
+let
+    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Tunisian ASR Diagnostic Hub\powerbi\data\dim_category.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"category", type text}}, "en-US")
+in
+    Typed
+
+// ===== Table : dim_severity =====
+let
+    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Tunisian ASR Diagnostic Hub\powerbi\data\dim_severity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"severity", type text}, {"rank", Int64.Type}}, "en-US")
+in
+    Typed

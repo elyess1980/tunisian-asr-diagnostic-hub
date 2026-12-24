@@ -1,0 +1,11 @@
+Errors = COUNTROWS ( fact_errors ) + 0
+
+Critical Errors = CALCULATE ( [Errors], dim_severity[severity] = "Critical" )
+
+WER = DIVIDE ( SUM ( fact_clips[errors] ), SUM ( fact_clips[words] ) )
+
+WER Raw = DIVIDE ( SUM ( fact_clips[errors_raw] ), SUM ( fact_clips[words_raw] ) )
+
+CER Average = AVERAGE ( fact_clips[cer] )
+
+Sentences With Number Mismatch = CALCULATE ( COUNTROWS ( fact_clips ), fact_clips[number_mismatch] = 1 ) + 0

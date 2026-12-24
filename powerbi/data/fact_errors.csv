@@ -1,0 +1,17 @@
+clip_id,week,category,severity,correction
+H02,2026-W49,Spelling,Medium,writing_rule
+H02,2026-W49,French word,Medium,dictionary
+H02,2026-W49,Number,Critical,training_data
+H03,2026-W49,Negation,Critical,training_data
+H03,2026-W49,Negation,Critical,training_data
+H05,2026-W49,Name,Important,dictionary
+H06,2026-W50,Number,Critical,training_data
+H09,2026-W50,Other,Medium,dictionary
+H10,2026-W50,Local word,Medium,dictionary
+H14,2026-W51,Spelling,Important,writing_rule
+C001,2026-W52,Number,Critical,training_data
+C002,2026-W52,Negation,Critical,training_data
+C002,2026-W52,Negation,Critical,training_data
+C004,2026-W52,Spelling,Minor,writing_rule
+C005,2026-W52,Other,Medium,training_data
+C005,2026-W52,Other,Medium,training_data
