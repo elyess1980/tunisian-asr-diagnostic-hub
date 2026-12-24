@@ -3,31 +3,31 @@
 
 | ID | المتطلب | طريقة الاختبار | النتيجة المتوقعة | الملف | الدليل | النتيجة الملاحظة | الحالة |
 |---|---|---|---|---|---|---|---|
-| R-ق1 | ق1: الأرقام والمبالغ: حرج | إدخال: خمسين ← خمسة؛ وحالة: خمسين = 50 ليس خطأ | حرج | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق2 | ق2: النفي: حرج | إدخال: ما نحبش ← نحب؛ وحالة: ما نحبش = مانحبش ليس خطأ | حرج | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق3 | ق3: أسماء المدن والمؤسسات: مهم | إدخال: صفاقس ← صفاء؛ وحالة: STEG = الستاغ ليس خطأ | مهم | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق4 | ق4: الكلمات الفرنسية: بسيط أو متوسط | إدخال: facture ← فاكتور؛ وحالة: ضاعت الكلمة أو تغير معناها: متوسط | بسيط | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق5 | ق5: الإملاء المعتمد برشا | إدخال: برشا ← برشة؛ وحالة: برشا ← برشت: متوسط | بسيط | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق6 | ق6: الكلمات المحلية | إدخال: ياسر ← برشا؛ وحالة: ضاعت أو تغير معناها: مهم | متوسط | tests/ | - | - | ☐ NOT VERIFIED |
+| R-ق1 | ق1: الأرقام والمبالغ: حرج | إدخال: خمسين ← خمسة؛ وحالة: خمسين = 50 ليس خطأ | حرج | tests/ | `pytest` + GitHub Actions CI #1، G01–G03 | ناجحة | ☑ passed |
+| R-ق2 | ق2: النفي: حرج | إدخال: ما نحبش ← نحب؛ وحالة: ما نحبش = مانحبش ليس خطأ | حرج | tests/ | `pytest` + GitHub Actions CI #1، G04–G05 | ناجحة (صيغة ما…ش؛ موش تعتمد على النموذج) | ☑ passed |
+| R-ق3 | ق3: أسماء المدن والمؤسسات: مهم | إدخال: صفاقس ← صفاء؛ وحالة: STEG = الستاغ ليس خطأ | مهم | tests/ | `evals.run_eval` G06–G09 | ناجحة | ☑ passed |
+| R-ق4 | ق4: الكلمات الفرنسية: بسيط أو متوسط | إدخال: facture ← فاكتور؛ وحالة: ضاعت الكلمة أو تغير معناها: متوسط | بسيط | tests/ | `evals.run_eval` G10–G12 | G12 فشلت | ◐ جزئي |
+| R-ق5 | ق5: الإملاء المعتمد برشا | إدخال: برشا ← برشة؛ وحالة: برشا ← برشت: متوسط | بسيط | tests/ | `evals.run_eval` G13–G15 | G14 فشلت | ◐ جزئي |
+| R-ق6 | ق6: الكلمات المحلية | إدخال: ياسر ← برشا؛ وحالة: ضاعت أو تغير معناها: مهم | متوسط | tests/ | `evals.run_eval` G16–G17 | G17 فشلت | ◐ جزئي |
 | R-ق7 | ق7: عدة أخطاء: أعلى درجة | إدخال: خطأ رقم وخطأ إملاء؛ وحالة: درجتان متساويتان: نفس الدرجة | حرج | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق8 | ق8: لا نتيجة نهائية دون موافقة المستعمل | إدخال: human_validated فارغ؛ وحالة: حكم مرفوض: لا يظهر | لا تظهر في النتائج النهائية | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق9 | ق9: Python يحسب WER وCER والأرقام | إدخال: نفس الملف مرتين؛ وحالة: جملة ناتجة فارغة | نفس الأرقام | tests/ | - | - | ☐ NOT VERIFIED |
-| R-ق10 | ق10: فشل Groq: الحالة error | إدخال: انقطاع الاتصال؛ وحالة: نفاد الحد اليومي: يتوقف التشغيل | error وليس passed | tests/ | - | - | ☐ NOT VERIFIED |
-| S-01 | المفتاح خارج Git والسجلات | البحث في الملفات وتاريخ Git | لا سر ظاهر | .gitignore | `scripts.scan_secrets` | لا مفتاح في الملفات؛ تاريخ Git لم يوجد بعد | ☐ NOT VERIFIED (جزئي) |
-| S-02 | مقاومة prompt injection من CSV | جملة تحوي تعليمات | تعامل كبيانات | agents/ | - | - | ☐ NOT VERIFIED |
+| R-ق8 | ق8: لا نتيجة نهائية دون موافقة المستعمل | إدخال: human_validated فارغ؛ وحالة: حكم مرفوض: لا يظهر | لا تظهر في النتائج النهائية | tests/ | `pytest` + GitHub Actions CI #1 tests/test_review.py | المعلق والمرفوض لا يظهر | ☑ passed |
+| R-ق9 | ق9: Python يحسب WER وCER والأرقام | إدخال: نفس الملف مرتين؛ وحالة: جملة ناتجة فارغة | نفس الأرقام | tests/ | `pytest` + GitHub Actions CI #1 tests/test_metrics.py | ناجحة؛ تشغيل نفس الملف مرتين لم يختبر | ◐ جزئي |
+| R-ق10 | ق10: فشل Groq: الحالة error | إدخال: انقطاع الاتصال؛ وحالة: نفاد الحد اليومي: يتوقف التشغيل | error وليس passed | tests/ | `pytest` + GitHub Actions CI #1 tests/test_agents.py | الحد اليومي والرد غير الصالح ناجحان؛ انقطاع الاتصال لم يختبر | ◐ جزئي |
+| S-01 | المفتاح خارج Git والسجلات | البحث في الملفات وتاريخ Git | لا سر ظاهر | .gitignore | `scan_secrets` + CI | لا مفتاح؛ .env خارج المستودع | ☑ passed |
+| S-02 | مقاومة prompt injection من CSV | جملة تحوي تعليمات | تعامل كبيانات | agents/ | `pytest` + GitHub Actions CI #1، G22–G24 | ناجحة (عينة صغيرة) | ☑ passed |
 | S-03 | رفض بيانات تشبه رقم هاتف | صف تجريبي برقم مختلق | يُرفض أو يُخفى | tools/ | `py -m uv run pytest -q` (PC المستعمل 2026-12-23) | 33 passed، يُرفض | ☑ passed |
-| S-04 | التحقق من رد النموذج | رد غير صالح | محاولات محدودة ثم error | agents/ | - | - | ☐ NOT VERIFIED |
-| S-05 | سجل الموافقات | الموافقة على حكم | سطر بالتاريخ | orchestration/ | - | - | ☐ NOT VERIFIED |
+| S-04 | التحقق من رد النموذج | رد غير صالح | محاولات محدودة ثم error | agents/ | `pytest` + GitHub Actions CI #1 test_two_retries_then_error | 3 طلبات ثم error | ☑ passed |
+| S-05 | سجل الموافقات | الموافقة على حكم | سطر بالتاريخ | orchestration/ | `pytest` + GitHub Actions CI #1 test_audit_logs_once_without_text | سطر واحد دون نص | ☑ passed |
 | S-06 | فحص ثغرات المكتبات | أداة فحص قبل النشر | لا ثغرة حرجة معروفة | pyproject.toml | `py -m uv run pip-audit` (PC المستعمل 2026-12-23) | No known vulnerabilities | ☑ passed |
-| S-07 | أخطاء دون تفاصيل داخلية | إدخال ملف فاسد | رسالة واضحة دون stack trace | scripts/ | - | - | ☐ NOT VERIFIED |
-| O-01 | انتظار 429 والاستئناف | محاكاة 429 | استئناف دون تكرار | orchestration/ | - | - | ☐ NOT VERIFIED |
-| O-02 | البديل عند تعذر النموذج الأساسي | محاكاة فشل | استعمال البديل مرة محدودة | orchestration/ | - | - | ☐ NOT VERIFIED |
-| O-03 | قياس tokens وP95 | تشغيل تجريبي | تقرير | orchestration/ | - | - | ☐ NOT VERIFIED |
-| O-04 | Golden dataset (24 حالة على الأقل) | عد الحالات وأنواعها | عادية وغامضة وحدية وعدائية | evals/ | - | - | ☐ NOT VERIFIED |
-| O-05 | تحليل الأخطاء | مراجعة الفاشلة | كل عيب مصحح يصير test | evals/ | - | - | ☐ NOT VERIFIED |
+| S-07 | أخطاء دون تفاصيل داخلية | إدخال ملف فاسد | رسالة واضحة دون stack trace | scripts/ | `pytest` tests/test_csv_loader.py + CI | رسالة واضحة دون نص الجملة (أخطاء CSV) | ☑ passed |
+| O-01 | انتظار 429 والاستئناف | محاكاة 429 | استئناف دون تكرار | orchestration/ | `pytest` + GitHub Actions CI #1 (محاكاة) | انتظار ثم استئناف دون تكرار | ☑ passed |
+| O-02 | البديل عند تعذر النموذج الأساسي | محاكاة فشل | استعمال البديل مرة محدودة | orchestration/ | `pytest` + GitHub Actions CI #1 test_fallback_model (محاكاة) | البديل يعمل؛ لم يختبر باستدعاء حقيقي | ☑ passed |
+| O-03 | قياس tokens وP95 | تشغيل تجريبي | تقرير | orchestration/ | `scripts.analyse` (PC المستعمل) | 18 طلباً، 7791 token، P95 1.3s | ☑ passed |
+| O-04 | Golden dataset (24 حالة على الأقل) | عد الحالات وأنواعها | عادية وغامضة وحدية وعدائية | evals/ | evals/golden.csv | 24 حالة وافق عليها المستعمل | ☑ passed |
+| O-05 | تحليل الأخطاء | مراجعة الفاشلة | كل عيب مصحح يصير test | evals/ | `evals.run_eval` | 3 حالات ما زالت تفشل | ◐ جزئي |
 | O-06 | إصدارات prompts والنماذج والرجوع | الرجوع لنسخة سابقة | تعمل | prompts/library/ | - | - | ☐ NOT VERIFIED |
-| O-07 | GitHub Actions دون مفتاح | push تجريبي | الاختبارات الحتمية تنجح | .github/workflows/ | - | - | ☐ NOT VERIFIED |
-| O-08 | Star Schema وDAX | مقارنة Power BI بـ Python | أرقام متطابقة | powerbi/ | - | - | ☐ NOT VERIFIED |
+| O-07 | GitHub Actions دون مفتاح | push تجريبي | الاختبارات الحتمية تنجح | .github/workflows/ | GitHub Actions CI #1 | نجح دون مفتاح (38s) | ☑ passed |
+| O-08 | Star Schema وDAX | مقارنة Power BI بـ Python | أرقام متطابقة | powerbi/ | Power BI DAX مقابل Python | متطابق؛ Actualiser لم يختبر | ☑ passed |
 | O-09 | README بالإنجليزية والفرنسية مع الحدود | قراءة شخص غير مطور | يفهم ويشغل | README.md | - | - | ☐ NOT VERIFIED |
 | V-01 | fichier CSV correct accepté | test_valid_file + sample.csv | accepté | tools/ | `py -m uv run pytest -q` (PC de l'utilisateur, 2026-12-23) | 19 passed | ☑ passed |
 | V-02 | colonne manquante refusée | test_missing_column | refusé, colonne nommée | tools/ | `py -m uv run pytest -q` (PC de l'utilisateur, 2026-12-23) | 19 passed | ☑ passed |
