@@ -25,7 +25,7 @@
 | O-03 | قياس tokens وP95 | تشغيل تجريبي | تقرير | orchestration/ | `scripts.analyse` (PC المستعمل) | 18 طلباً، 7791 token، P95 1.3s | ☑ passed |
 | O-04 | Golden dataset (24 حالة على الأقل) | عد الحالات وأنواعها | عادية وغامضة وحدية وعدائية | evals/ | evals/golden.csv | 24 حالة وافق عليها المستعمل | ☑ passed |
 | O-05 | تحليل الأخطاء | مراجعة الفاشلة | كل عيب مصحح يصير test | evals/ | `evals.run_eval` | 3 حالات ما زالت تفشل | ◐ جزئي |
-| O-06 | إصدارات prompts والنماذج والرجوع | الرجوع لنسخة سابقة | تعمل | prompts/library/ | - | - | ☐ NOT VERIFIED |
+| O-06 | إصدارات prompts والنماذج والرجوع | الرجوع لنسخة سابقة | تعمل | prompts/library/ | docs/final_audit.md | الإصدارات محفوظة؛ الرجوع لم يُجرَّب | ◐ جزئي |
 | O-07 | GitHub Actions دون مفتاح | push تجريبي | الاختبارات الحتمية تنجح | .github/workflows/ | GitHub Actions CI #1 | نجح دون مفتاح (38s) | ☑ passed |
 | O-08 | Star Schema وDAX | مقارنة Power BI بـ Python | أرقام متطابقة | powerbi/ | Power BI DAX مقابل Python | متطابق؛ Actualiser لم يختبر | ☑ passed |
 | O-09 | README بالإنجليزية والفرنسية مع الحدود | قراءة شخص غير مطور | يفهم ويشغل | README.md | - | - | ☐ NOT VERIFIED |
@@ -61,3 +61,5 @@
 | S-08 | البيانات الحقيقية لا تُكتب في مجلد منشور | tests/test_paths.py | مخرجاتها داخل data/private؛ مكان آخر يُرفض | scripts/paths.py | `pytest` (بيئة Claude 2026-12-25) | 84 passed | ☑ passed |
 | S-09 | الملخص لا يقول إن البيانات الحقيقية مخترعة | tests/test_agents.py | العلامة تُرسل صحيحة للنموذج | agents/pipeline.py | `pytest` (بيئة Claude 2026-12-25) | الإرسال ناجح؛ رد النموذج الحقيقي لم يختبر | ◐ جزئي |
 | O-10 | تقييم الوكلاء بعد تغيير التعليمات (ADR-12) | `py -m uv run python -m evals.run_eval` | لا خطأ حرج مفقود | evals/ | لم يُشغَّل بعد تغييرات 2026-12-25 (تعليمات الوكيلين 1 و2 لم تتغير) | - | N/A في CI؛ يدوي |
+| O-11 | تكلفة الطلب | tokens المقاسة × السعر | تقدير معلن | docs/final_audit.md | تشغيل 2026-12-23/24 | 0 في الخطة المجانية؛ السعر المدفوع غير مؤكد | ◐ جزئي |
+| O-12 | circuit breaker وتأخير متدرج | محاكاة أعطال متكررة | توقف مؤقت | agents/llm.py | - | غير منفذ | ☐ NOT VERIFIED |
