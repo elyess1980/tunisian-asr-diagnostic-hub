@@ -11,6 +11,7 @@ from tools.schemas import Clip
 SEVERITY_FR = {"critical": "critique", "important": "important", "medium": "moyen", "minor": "mineur"}
 FIELDS = ["clip_id", "index", "empreinte", "phrase_reference", "phrase_modele", "mot_reference",
           "mot_modele", "categorie", "gravite", "correction", "decision", "gravite_corrigee"]
+SEVERITY_EN = {french: english for english, french in SEVERITY_FR.items()}
 DECISIONS = {"", "oui", "non"}
 
 
@@ -95,9 +96,9 @@ def approved(clips: list[Clip], state: dict, rows: list[dict]) -> tuple[list[dic
         "sentences_fully_reviewed": len(complete),
         "approved_errors": len(final),
         "errors_waiting_for_review": sum(1 for r in rows if not r["decision"]),
-        "approved_by_severity": dict(Counter(r["gravite"] for r in final)),
+        "approved_by_severity": dict(Counter(SEVERITY_EN[r["gravite"]] for r in final)),
         "approved_by_category": dict(Counter(r["categorie"] for r in final)),
-        "wer_percent_reviewed_sentences": round(100 * sum(r.errors for r in results) / words, 1) if words else None,
+        "word_error_rate_percent_reviewed_sentences": round(100 * sum(r.errors for r in results) / words, 1) if words else None,
     }
     return final, figures
 

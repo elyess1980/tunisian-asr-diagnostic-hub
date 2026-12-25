@@ -66,7 +66,8 @@ def test_only_yes_is_final_and_decisions_survive(tmp_path):
     write_review(path, clips, state)
     final, figures = approved(clips, state, read_review(path))
     assert [r["gravite"] for r in final] == ["moyen"]
-    assert figures["wer_percent_reviewed_sentences"] == 100.0
+    assert figures["word_error_rate_percent_reviewed_sentences"] == 100.0
+    assert figures["approved_by_severity"] == {"medium": 1}
     decide(path, "non")
     assert approved(clips, state, read_review(path))[0] == []
 

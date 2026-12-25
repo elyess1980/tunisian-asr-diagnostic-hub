@@ -122,4 +122,4 @@ def summarise(llm: LLM, figures: dict, simulated: bool) -> Summary:
             raise ValueError("chiffre absent des donnees")
 
     payload = {**figures, "data_is_simulated": simulated}
-    return llm.ask(_prompt("summary_v2"), payload, Summary, check)
+    return llm.ask(_prompt("summary_v3"), payload, Summary, check)
