@@ -27,3 +27,14 @@ N'enregistrez jamais de vraies données dans `powerbi\asr_dashboard.pbix` : ce f
 
 ## Limite pour les exemples
 `sample.csv` et `history.csv` partagent le même fichier de revue : relancer l'analyse sur l'un réécrit la revue de l'autre.
+
+## Conservation et suppression
+Conserver les données pendant la durée fixée par écrit par l'entreprise ; sans durée fixée, les supprimer à la remise du rapport.
+
+La suppression est manuelle. Pour un fichier `client.csv`, supprimer seulement ce qui concerne ce client :
+- `data\private\client.csv`
+- le dossier `data\private\output\client\`
+- la copie du tableau Power BI dans `data\private\`
+- vos sauvegardes et la Corbeille
+
+Cela ne supprime pas ce qui a été envoyé à Groq : vérifiez ses conditions avant d'accepter les données.

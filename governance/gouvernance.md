@@ -19,7 +19,10 @@ Une seule personne tient tous les rôles : il n'y a pas de double contrôle.
 | `powerbi/data/` | Publié avec le projet ; ne contient pas le texte des phrases |
 | Clé Groq | Dans `.env`, exclu de Git |
 
-Avant d'utiliser des données réelles : obtenir un accord écrit, vérifier les conditions de Groq, définir une durée de conservation.
+Avant d'utiliser des données réelles : obtenir un accord écrit, vérifier les conditions de Groq, convenir d'une durée de conservation.
+
+## Conservation
+Durée fixée par écrit par l'entreprise ; sans durée fixée, suppression à la remise du rapport. Suppression manuelle : voir `docs/real_data.md`.
 
 ## Décision humaine
 - Seules les erreurs marquées `oui` sont exportées.
@@ -33,7 +36,6 @@ Avant d'utiliser des données réelles : obtenir un accord écrit, vérifier les
 - Une nouvelle version des instructions est comparée sur `evals/golden.csv` avant d'être adoptée.
 
 ## Ce qui manque
-- Durée de conservation et procédure de suppression des données.
 - Procédure en cas d'incident (hors révocation de la clé : la révoquer et la remplacer immédiatement).
 - Second relecteur et accord entre relecteurs.
 - Contrôle d'accès : l'outil tourne en local, sans comptes.
