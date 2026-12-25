@@ -113,7 +113,7 @@ def test_refused_key_is_not_retried():
 def test_summary_cannot_invent_numbers():
     bad = {"summary_fr": "9 erreurs", "summary_en": "9 errors"}
     with pytest.raises(AgentError):
-        summarise(llm(Fake(bad, bad, bad)), {"errors": 1})
+        summarise(llm(Fake(bad, bad, bad)), {"errors": 1}, simulated=True)
 
 
 @pytest.mark.parametrize("reference,hypothesis,severities", [
@@ -126,3 +126,12 @@ def test_sentence_takes_highest_severity(reference, hypothesis, severities):
     result = analyse(llm(Fake(labels, ratings)), reference, hypothesis)
     assert [item["severity"] for item in result["items"]] == severities
     assert result["severity"] == "critical"
+
+
+@pytest.mark.parametrize("simulated", [True, False])
+def test_summary_is_told_whether_data_is_simulated(simulated):
+    fake = Fake({"summary_fr": "1 erreur", "summary_en": "1 error"})
+    summarise(llm(fake), {"errors": 1}, simulated=simulated)
+    system, user = fake.requests[0]["messages"]
+    assert "data_is_simulated" in system["content"]
+    assert json.loads(user["content"])["data_is_simulated"] is simulated

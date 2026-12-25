@@ -44,6 +44,6 @@ Les trois « agents » sont des appels LLM simples, l'un après l'autre. Ils n'o
 | Interdit par le code | Écrire un nombre en chiffres absent des données |
 | Validation humaine | Aucune étape prévue : relire avant de partager |
 | Évaluation | Aucune évaluation de la qualité |
-| Instructions | `prompts/library/summary_v1.txt` |
+| Instructions | `prompts/library/summary_v2.txt` |
 
-Défaut connu : les instructions demandent de dire que les données sont simulées. À corriger avant d'utiliser de vraies données.
+Le code indique à l'agent si les données sont simulées (fichiers d'exemple) ou non. Le respect de cette consigne par le modèle n'a pas été vérifié avec un appel réel.

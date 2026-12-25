@@ -114,11 +114,12 @@ def _figures(value) -> set[str]:
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", str(value))}
 
 
-def summarise(llm: LLM, figures: dict) -> Summary:
+def summarise(llm: LLM, figures: dict, simulated: bool) -> Summary:
     allowed = _figures(figures)
 
     def check(answer):
         if (_figures(answer.summary_fr) | _figures(answer.summary_en)) - allowed:
             raise ValueError("chiffre absent des donnees")
 
-    return llm.ask(_prompt("summary_v1"), figures, Summary, check)
+    payload = {**figures, "data_is_simulated": simulated}
+    return llm.ask(_prompt("summary_v2"), payload, Summary, check)

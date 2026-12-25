@@ -35,7 +35,7 @@ def main(argv: list[str]) -> int:
         if not final:
             print("Aucune erreur approuvee : pas de resume.")
             return 0
-        text = summarise(LLM.from_env(), figures)
+        text = summarise(LLM.from_env(), figures, simulated=not paths.private)
         paths.summary.write_text(f"# Résumé\n\n{text.summary_fr}\n\n# Summary\n\n{text.summary_en}\n", encoding="utf-8")
         print(f"Resume cree : {paths.summary}")
     except CsvError as exc:

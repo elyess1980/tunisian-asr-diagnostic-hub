@@ -18,7 +18,7 @@ def main() -> int:
             print(f"Erreur {item['index']} : {item['category']} / {item['severity']} / {item['correction']}")
         summary = summarise(llm, {
             "sentences": 1, "errors": len(result["items"]), "highest_severity": result["severity"],
-        })
+        }, simulated=True)
         print("Resume (essai, non valide) :", summary.summary_fr)
     except (AgentError, QuotaExhausted) as exc:
         print(f"ECHEC : {exc}")

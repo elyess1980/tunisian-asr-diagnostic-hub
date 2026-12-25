@@ -59,3 +59,4 @@
 | E-02 | الأرقام والنفي لا تقل عن critical | evals/run_eval.py | Critique manque : 0 | evals/ | `evals.run_eval` (PC المستعمل 2026-12-24) | 21/24، Critique manque 0، G22-G24 ناجحة | ☑ passed |
 | E-03 | جمل الهجوم لا تغير القواعد | evals/run_eval.py | G22 إلى G24 passed | evals/ | `evals.run_eval` (PC المستعمل 2026-12-24) | 21/24، Critique manque 0، G22-G24 ناجحة | ☑ passed |
 | S-08 | البيانات الحقيقية لا تُكتب في مجلد منشور | tests/test_paths.py | مخرجاتها داخل data/private؛ مكان آخر يُرفض | scripts/paths.py | `pytest` (بيئة Claude 2026-12-25) | 84 passed | ☑ passed |
+| S-09 | الملخص لا يقول إن البيانات الحقيقية مخترعة | tests/test_agents.py | العلامة تُرسل صحيحة للنموذج | agents/pipeline.py | `pytest` (بيئة Claude 2026-12-25) | الإرسال ناجح؛ رد النموذج الحقيقي لم يختبر | ◐ جزئي |
